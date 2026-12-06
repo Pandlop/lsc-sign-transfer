@@ -1,0 +1,17 @@
+data/
+runs/
+mpenv/
+__pycache__/
+*.pyc
+demo/taught_signs.npz
+demo/known_prototypes.npz
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fdb_latexmk
+report/*.fls
+report/*.pdf
+report/icml2027*

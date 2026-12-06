@@ -1,0 +1,213 @@
+% references.bib - COMS W 4995 final project: cross-lingual pretraining for Colombian Sign Language recognition
+% Entries marked "TODO" have fields I could not confirm: fill them from the linked page before submitting.
+
+% ------------------------------------------------------------------ core related work
+@inproceedings{bohacek2022spoter,
+  title     = {Sign Pose-Based Transformer for Word-Level Sign Language Recognition},
+  author    = {Boh{\'a}{\v{c}}ek, Maty{\'a}{\v{s}} and Hr{\'u}z, Marek},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  pages     = {182--191},
+  year      = {2022},
+  url       = {https://openaccess.thecvf.com/content/WACV2022W/HADCV/papers/Bohacek_Sign_Pose-Based_Transformer_for_Word-Level_Sign_Language_Recognition_WACVW_2022_paper.pdf}
+}
+
+@inproceedings{selvaraj2022openhands,
+  title     = {{OpenHands}: Making Sign Language Recognition Accessible with Pose-based Pretrained Models across Languages},
+  author    = {Selvaraj, Prem and NC, Gokul and Kumar, Pratyush and Khapra, Mitesh},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {2114--2133},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.acl-long.150},
+  url       = {https://aclanthology.org/2022.acl-long.150}
+}
+
+% TODO: complete the author list from the ACL Anthology page
+@inproceedings{ingimundarson2026icelandic,
+  title     = {Isolated Sign Language Recognition for {I}celandic {S}ign {L}anguage: Experiments in a Low-resource Setting},
+  author    = {Ingimundarson, Finnur {\'A}g{\'u}st and others},
+  booktitle = {Proceedings of the Workshop on Sign Language Processing (WSLP)},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.wslp-1.9/},
+  note      = {arXiv:2609.25862}
+}
+
+% ------------------------------------------------------------------ datasets
+@inproceedings{desai2023aslcitizen,
+  title     = {{ASL Citizen}: A Community-Sourced Dataset for Advancing Isolated Sign Language Recognition},
+  author    = {Desai, Aashaka and Berger, Lauren and Minakov, Fyodor O. and Milan, Vanessa and Singh, Chinmay and Pumphrey, Kriston and Ladner, Richard E. and Daum{\'e} III, Hal and Lu, Alex X. and Caselli, Naomi and Bragg, Danielle},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2304.05934}
+}
+
+@article{vazquez2024swllse,
+  title   = {{SWL-LSE}: A Dataset of Health-Related Signs in Spanish Sign Language with an {ISLR} Baseline Method},
+  author  = {V{\'a}zquez-Enr{\'i}quez, Manuel and Alba-Castro, Jos{\'e} Luis and Doc{\'i}o-Fern{\'a}ndez, Laura and Rodr{\'i}guez-Banga, Eduardo},
+  journal = {Technologies},
+  volume  = {12},
+  number  = {10},
+  pages   = {205},
+  year    = {2024},
+  doi     = {10.3390/technologies12100205}
+}
+
+@misc{swllse2024data,
+  title        = {{SWL-LSE}: SignaMed Word-Level {LSE}, a Dataset of {S}panish {S}ign {L}anguage Health Signs},
+  author       = {{Universidade de Vigo}},
+  howpublished = {Zenodo},
+  year         = {2024},
+  url          = {https://zenodo.org/records/13691887}
+}
+
+@article{florez2024lsc50,
+  title   = {{LSC50}: {C}olombian {S}ign {L}anguage Video and Inertial Measurement Dataset},
+  author  = {Fl{\'o}rez-Sierra, Andr{\'e}s Felipe and Sol{\'o}rzano, Brayan David and Segura-Quijano, Fredy and Cort{\'e}s-Bello, Yenny Milena and Cubillos, Luis and Giraldo, Luis Felipe and Cifuentes-De la Portilla, Christian},
+  journal = {Scientific Data},
+  volume  = {11},
+  year    = {2024},
+  doi     = {10.1038/s41597-024-04172-5}
+}
+
+% TODO: authors, volume, article number and DOI from
+% https://pure.unisabana.edu.co/en/publications/lsc-54-a-landmark-based-dataset-for-colombian-sign-language/
+@article{lsc54_2025,
+  title   = {{LSC-54}: A Landmark-Based Dataset for {C}olombian {S}ign {L}anguage},
+  author  = {TODO},
+  journal = {Data in Brief},
+  year    = {2025},
+  url     = {https://pure.unisabana.edu.co/en/publications/lsc-54-a-landmark-based-dataset-for-colombian-sign-language/}
+}
+
+@article{munoz2025lsc70,
+  title   = {The dynamic {C}olombian sign language dataset for basic conversation {LSC70}},
+  author  = {Mu{\~n}oz Galindez, Jader Alejandro and Villota Coral, Leidy Ver{\'o}nica and Vargas Ca{\~n}as, Rubiel},
+  journal = {Data in Brief},
+  volume  = {58},
+  pages   = {111213},
+  year    = {2025},
+  doi     = {10.1016/j.dib.2024.111213}
+}
+
+@inproceedings{li2020wlasl,
+  title     = {Word-level Deep Sign Language Recognition from Video: A New Large-scale Dataset and Methods Comparison},
+  author    = {Li, Dongxu and Rodriguez, Cristian and Yu, Xin and Li, Hongdong},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1910.11006}
+}
+
+@misc{kaggle2023islr,
+  title        = {Google - Isolated Sign Language Recognition},
+  author       = {{Google} and {Kaggle}},
+  howpublished = {Kaggle competition},
+  year         = {2023},
+  url          = {https://www.kaggle.com/competitions/asl-signs}
+}
+
+% ------------------------------------------------------------------ prior Colombian Sign Language recognition
+% Check each one's evaluation protocol before describing it as signer-dependent.
+@article{rivera2025lsc,
+  title   = {Reconocimiento de la lengua de se{\~n}as colombiana mediante redes neuronales con memoria a largo y corto plazo},
+  author  = {Rivera-V{\'a}squez, Diego-Fernando and Gonz{\'a}lez-Serrano, Carolina},
+  journal = {Revista Facultad de Ingenier{\'i}a},
+  volume  = {34},
+  number  = {71},
+  year    = {2025},
+  doi     = {10.19053/01211129.v34.n71.2025.18059}
+}
+
+@inproceedings{rojas2024cnnlstm,
+  title     = {{CNN-LSTM} Proposal for {C}olombian Sign Language Greetings Classification},
+  author    = {Rojas, Ivette and Sierra, Katherin and Rojas Tocora, Angelica Maria and Calderon, Luis and Buitrago, Natalia and Orjuela-Ca{\~n}on, Alvaro D.},
+  booktitle = {3rd International Congress of Biomedical Engineering and Bioengineering (CIIBBI)},
+  publisher = {IEEE},
+  year      = {2024}
+}
+
+% TODO: complete authors, journal, volume, year from the PDF
+@article{plazas_lsc_cnn,
+  title   = {Reconocimiento de lengua de se{\~n}as colombiana mediante redes neuronales convolucionales y captura de movimiento},
+  author  = {Plazas L{\'o}pez, Jimmy Alejandro and Guti{\'e}rrez Leguizam{\'o}n, Juan Jos{\'e} and Su{\'a}rez, Marco Javier and others},
+  journal = {TODO},
+  year    = {TODO},
+  url     = {https://www.redalyc.org/journal/2570/257073797005/257073797005.pdf}
+}
+
+@article{mora2024nao,
+  title   = {Learning signs with {NAO}: humanoid robot as a tool for helping to learn {C}olombian {S}ign {L}anguage},
+  author  = {Mora-Zarate, Juan E. and Garz{\'o}n-Castro, Claudia L. and Castellanos Rivillas, Jorge A.},
+  journal = {Frontiers in Robotics and AI},
+  volume  = {11},
+  pages   = {1475069},
+  year    = {2024},
+  doi     = {10.3389/frobt.2024.1475069}
+}
+
+% TODO (optional): title and authors from the PDF
+@inproceedings{signlang2024handpreproc,
+  title     = {TODO: hand-focused keypoint preprocessing for pose-based isolated sign language recognition},
+  author    = {TODO},
+  booktitle = {Proceedings of the LREC-COLING 2024 Workshop on the Representation and Processing of Sign Languages},
+  year      = {2024},
+  url       = {https://aclanthology.org/2024.signlang-1.36.pdf}
+}
+
+% ------------------------------------------------------------------ methods
+@inproceedings{vaswani2017attention,
+  title     = {Attention Is All You Need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1706.03762}
+}
+
+@inproceedings{dosovitskiy2021vit,
+  title     = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author    = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2010.11929}
+}
+
+@article{hochreiter1997lstm,
+  title   = {Long Short-Term Memory},
+  author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+  journal = {Neural Computation},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780},
+  year    = {1997},
+  doi     = {10.1162/neco.1997.9.8.1735}
+}
+
+@inproceedings{snell2017prototypical,
+  title     = {Prototypical Networks for Few-shot Learning},
+  author    = {Snell, Jake and Swersky, Kevin and Zemel, Richard},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  url       = {https://arxiv.org/abs/1703.05175}
+}
+
+@misc{bazarevsky2020blazepose,
+  title         = {{BlazePose}: On-device Real-time Body Pose Tracking},
+  author        = {Bazarevsky, Valentin and Grishchenko, Ivan and Raveendran, Karthik and Zhu, Tyler and Zhang, Fan and Grundmann, Matthias},
+  year          = {2020},
+  eprint        = {2006.10204},
+  archivePrefix = {arXiv}
+}
+
+@misc{zhang2020mediapipehands,
+  title         = {{MediaPipe Hands}: On-device Real-time Hand Tracking},
+  author        = {Zhang, Fan and Bazarevsky, Valentin and Vakunov, Andrey and Tkachenka, Andrei and Sung, George and Chang, Chuo-Ling and Grundmann, Matthias},
+  year          = {2020},
+  eprint        = {2006.10214},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{loshchilov2019adamw,
+  title     = {Decoupled Weight Decay Regularization},
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1711.05101}
+}

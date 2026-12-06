@@ -1,0 +1,6 @@
+# training, experiments and analysis (Python 3.10+; GPU recommended for pretrain/finetune)
+numpy
+pandas
+scikit-learn
+matplotlib
+torch

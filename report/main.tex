@@ -1,0 +1,230 @@
+%% ============================================================================
+%% Final report - ICML 2027 format.  STRUCTURE ONLY: every "%% WRITE:" comment says what goes there.
+%% Setup: download the ICML 2027 style kit (icml2027.zip from the ICML Call for Papers page, or the
+%% ICML template on Overleaf), put this file, references.bib and figures/ next to icml2027.sty / .bst.
+%% Limit (course): 6-8 pages EXCLUDING references (two-column). Budgets per section below add up to ~7.5.
+%% Delete every %% comment block when you are done (comments do not print, but keep the source clean).
+%% ============================================================================
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[accepted]{icml2027}     % [accepted]: shows your name (a course report is not anonymous)
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\icmltitlerunning{ASL or LSE? Pretraining for Colombian Sign Language}
+
+\begin{document}
+\twocolumn[
+\icmltitle{%% WRITE: final title, e.g. "ASL or LSE? Cross-Lingual Pretraining for Signer-Independent
+           %% Colombian Sign Language Recognition"
+           [Title]}
+\begin{icmlauthorlist}
+\icmlauthor{Juan Lopez}{cu}
+\end{icmlauthorlist}
+\icmlaffiliation{cu}{Department of Computer Science, Columbia University, New York, USA}
+\icmlcorrespondingauthor{Juan Lopez}{jcl2270@columbia.edu}
+\icmlkeywords{sign language recognition, transfer learning, pose estimation, transformers}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+%% ---------------------------------------------------------------------------- ~0.25 page
+\begin{abstract}
+%% WRITE (150-200 words, one paragraph): problem (LSC has little labelled data) -> question (ASL: large,
+%% unrelated vs LSE: small, possibly related; size-matched ASL control) -> method (MediaPipe keypoints, pose
+%% transformer, signer-disjoint evaluation, k-shot fine-tuning and prototypes) -> 2-3 numbers (k=1 gain,
+%% LSC50 gain, LSE ~ matched ASL) -> representation analysis in one clause -> demo -> code link.
+\end{abstract}
+
+%% ---------------------------------------------------------------------------- ~0.75 page
+\section{Introduction}
+\label{sec:intro}
+%% WRITE: (1) sign languages are independent languages; LSC is low-resource vs ASL.
+%% (2) Why signer-independent evaluation is the realistic setting.
+%% (3) The question, stated as hypotheses: does pretraining help; does a related language help more than an
+%%     unrelated one AT EQUAL SIZE?
+%% (4) What you did, one paragraph. (5) Contributions as a short bullet list (3-4 items).
+%% Figure 1 (pipeline) goes here, top of page 1 or 2.
+
+\begin{figure}[t]
+\centering
+%% Export the "How" slide (pipeline) as a PDF/PNG into figures/pipeline.pdf
+\includegraphics[width=\columnwidth]{figures/pipeline}
+\caption{%% WRITE: video -> MediaPipe (543 points) -> 81 normalised points -> pose transformer -> sign.
+         %% Pretrain on ASL or LSE, fine-tune on LSC.
+         Pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+%% ---------------------------------------------------------------------------- ~0.6 page
+\section{Related Work}
+\label{sec:related}
+%% WRITE, one short paragraph each, each ending with how this work differs:
+%% Pose-based ISLR \citep{bohacek2022spoter, selvaraj2022openhands}; transfer across sign languages
+%% \citep{ingimundarson2026icelandic}; datasets \citep{desai2023aslcitizen, vazquez2024swllse, florez2024lsc50,
+%% lsc54_2025}; prior LSC work \citep{plazas_lsc_cnn, rivera2025lsc}; ideas reused \citep{dosovitskiy2021vit,
+%% snell2017prototypical}. Gap: no equal-size comparison of related vs unrelated source; none for LSC.
+
+%% ---------------------------------------------------------------------------- ~1 page
+\section{Data}
+\label{sec:data}
+\subsection{Datasets}
+%% WRITE: role of each dataset (pretraining / target / control), anything unusual (LSE = health vocabulary,
+%% released as MediaPipe pickles; LSC-54 duplicate recordings removed; LSC50 has 5 volunteers).
+
+\begin{table}[t]
+\caption{Datasets after extraction and cleaning. %% WRITE: from data/packed/data_card.csv
+}
+\label{tab:data}
+\centering\small
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Dataset & Lang. & Signs & Clips & Signers & Role \\
+\midrule
+ASL Citizen (subset) & ASL & & & & pretraining \\
+ASL size-matched     & ASL & & & & control \\
+SWL-LSE              & LSE & & & n/r & pretraining \\
+LSC-54               & LSC & & & & target \\
+LSC50                & LSC & & & & target \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Keypoints and normalisation}
+%% WRITE: MediaPipe Holistic (543 points); 81 points kept and why; trimming; the normalisation equations:
+%% x' = (x - c_x)/w_s,  y' = (y - c_y)/(2 h_n),  z' = z/w_s.  Why keypoints instead of pixels (appearance and
+%% background removed, small data).
+
+\subsection{Splits}
+%% WRITE: signer-disjoint 5-fold (LSC-54), leave-one-volunteer-out (LSC50), random folds only to measure
+%% inflation; size-matched ASL sampling; k-shot samples shared by all sources (seed 1000*fold+seed).
+
+%% ---------------------------------------------------------------------------- ~1 page
+\section{Method}
+\label{sec:method}
+\subsection{Input features}
+%% WRITE: handedness canonicalisation (mirror if the left hand moves more), hand-centred finger features,
+%% resampling to T=32 -> 371 numbers per frame.
+\subsection{Models}
+%% WRITE: baselines (logistic regression on clip statistics, BiLSTM); pose transformer: frames as tokens
+%% (ViT with frames instead of patches), CLS, learned positions, 4 layers, d=192, 1.2M parameters.
+\subsection{Pretraining, fine-tuning and prototypes}
+%% WRITE: pretraining budget per source; fine-tuning (new head, LR 2e-4, head x5; few-shot = 500 updates);
+%% prototypes: class mean of frozen embeddings, cosine (Eq.). Training details in one sentence or a table.
+
+%% ---------------------------------------------------------------------------- ~2.5 pages
+\section{Experiments}
+\label{sec:experiments}
+%% For each subsection: question -> setup (1 sentence) -> table/figure -> what it shows -> why.
+
+\subsection{Random vs signer-disjoint splits}
+%% WRITE: the ~11-point inflation (runs/03_split_gap_lsc54.csv). A sentence or a small table.
+
+\subsection{Baselines and input ablation}
+\begin{table}[t]
+\caption{LSC-54, unseen signers, trained from scratch (mean $\pm$ std over 5 folds).
+         %% WRITE: from runs/04_scratch_summary.csv (+ logistic regression from 03)
+}
+\label{tab:ablation}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Model & Accuracy & Macro-F1 \\
+\midrule
+Logistic regression & & \\
+BiLSTM, raw inputs & & \\
+\quad + handedness fix & & \\
+\quad + finger features & & \\
+Transformer (all inputs) & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does pretraining help? Which language?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/05_main_figure}
+\caption{%% WRITE: accuracy on unseen LSC-54 signers vs examples per sign; left fine-tuned, right prototypes.
+         Transfer to LSC-54.}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[t]
+\caption{Paired differences in accuracy points (95\% bootstrap CI), same folds and k-shot samples.
+         %% WRITE: from runs/05_paired_comparisons.csv; LSC50 rows from the LSC50 run
+}
+\label{tab:paired}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & $k{=}1$ & $k{=}5$ & all \\
+\midrule
+Full ASL vs scratch & & & \\
+LSE vs size-matched ASL & & & \\
+Full vs size-matched ASL & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+%% WRITE: main result (k=1 gain, LSC50 gain, gap closes with all data); language (LSE ~ matched ASL after
+%% fine-tuning, LSE 2-3 pts worse as frozen features); size (+1-3 pts); data needed roughly halves.
+
+\subsection{Is the encoder learning?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/06_tsne}
+\caption{%% WRITE: t-SNE of all LSC-54 clips coloured by sign: raw input, random transformer, frozen ASL
+         %% encoder (never saw LSC), fine-tuned (trained on these clips: reference only).
+         Embedding space.}
+\label{fig:tsne}
+\end{figure}
+%% WRITE: prototype accuracy raw / random / pretrained (28 / 26 / 55 at k=1), cross-signer 1-NN, silhouette
+%% (runs/06_analysis/06_separability.csv); random weights do not help -> the gain is learned.
+
+\subsection{Same meaning across languages}
+%% WRITE: 19 LSC-ASL pairs, top-1 21% vs 5% chance, permutation p < 0.001; only 1 LSC-LSE pair.
+
+%% ---------------------------------------------------------------------------- ~0.5 page
+\section{Live Demo}
+\label{sec:demo}
+%% WRITE: webcam -> same preprocessing as training -> segmentation (start/end rules) -> recogniser with a
+%% confidence threshold -> phrase -> speech; teach mode (5 examples, prototype on the frozen encoder, used only
+%% when nearer than every known sign); --check accuracy on recorded videos; runs on a laptop CPU.
+
+%% ---------------------------------------------------------------------------- ~0.5 page
+\section{Discussion and Limitations}
+\label{sec:discussion}
+%% WRITE: what worked / what did not (and why, labelled as hypotheses); limitations: LSE health vocabulary
+%% confounds language and domain, one pretraining run per source, few signers (LSC50), MediaPipe errors,
+%% isolated signs only. One sentence on the change from the proposal ("Where to look") if you want it here.
+
+%% ---------------------------------------------------------------------------- ~0.25 page
+\section{Conclusion}
+\label{sec:conclusion}
+%% WRITE: answer the question in 3-4 sentences + 2-3 concrete next steps.
+
+%% ---------------------------------------------------------------------------- required by the course
+\section*{Authors and Contributions}
+%% WRITE: single author: Juan Lopez did all parts. Then the split of own work vs reused work:
+%% own: data curation (indexes, de-duplication, signer-disjoint folds, size-matched subset), extraction
+%% pipeline, preprocessing, models and training code, experiments and analysis, demo.
+%% reused: MediaPipe, datasets, SPOTER-style finger features, ViT and Prototypical Networks ideas.
+%% State AI-assistant use if the course asks for it.
+
+\section*{Code}
+%% WRITE: GitHub link, e.g. \url{https://github.com/<user>/lsc-sign-transfer}
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+%% Optional appendix (does not count toward the page limit, like references): full hyperparameters,
+%% per-sign confusions, full cross-language pair table.
+% \newpage
+% \appendix
+% \onecolumn
+% \section{Hyperparameters}
+\end{document}

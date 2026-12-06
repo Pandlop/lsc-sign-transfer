@@ -1,0 +1,6 @@
+# keypoint extraction (scripts/extract.py, scripts/convert_swl_lse.py) - needs Python 3.11 or older:
+# mediapipe 0.10.14 is the last version with the legacy Holistic solution and has no wheel for Python 3.12+
+mediapipe==0.10.14
+opencv-python-headless
+numpy
+pandas

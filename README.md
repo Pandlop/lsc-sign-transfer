@@ -16,8 +16,11 @@ can learn new signs from 5 examples.
   (frames as tokens). It is pretrained on ASL Citizen, a size-matched ASL subset or SWL-LSE, then fine-tuned on LSC
   (LSC-54, LSC50) with 1, 2, 5, 10 or all examples per sign. It is always tested on signers never seen in training.
   The prototype classifier on the frozen encoder needs no training.
-- **Findings.** <!-- WRITE: 3 bullets with your final numbers (k=1 gain, LSE ≈ size-matched ASL, representation analysis) -->
-- **Report and video.** <!-- WRITE: links -->
+- **Findings.** With one Colombian example per sign, ASL pretraining raises accuracy on unseen signers from
+  37.9% to 55.7% (LSC-54) and by 26.8 points on LSC50. At equal size, LSE and ASL give the same accuracy, so
+  the amount of pretraining data mattered more than the language. A frozen ASL encoder already separates
+  Colombian signs (54.8% with one example vs 28% for raw keypoints), which lets the demo learn new signs from 5 examples.
+- **Report and video.** [report PDF](report/report.pdf) · [video](https://youtu.be/nP8Pl_HUhnY)
 
 ## Repository layout
 
@@ -63,6 +66,7 @@ python3.11 -m venv mpenv && mpenv/bin/pip install -r requirements-mediapipe.txt
 ```
 
 On Colab, which runs Python 3.12 or newer, create the 3.11 environment with uv:
+
 ```bash
 pip install uv && uv venv -p 3.11 mpenv && uv pip install --python mpenv/bin/python -r requirements-mediapipe.txt
 ```
@@ -71,12 +75,12 @@ pip install uv && uv venv -p 3.11 mpenv && uv pip install --python mpenv/bin/pyt
 
 The datasets are not included. Their licences require downloading them from the authors:
 
-| Dataset | Role | Source |
-|---|---|---|
-| ASL Citizen | pretraining (large, unrelated) | Microsoft Research, ASL Citizen dataset page |
-| SWL-LSE | pretraining (small, possibly related) | Zenodo record 13691887 |
-| LSC-54 | target (54 signs, 2,779 clips after cleaning) | Science Data Bank, doi:10.57760/sciencedb.25639 |
-| LSC50 | target (50 signs, 5 volunteers) | figshare 27383016 |
+| Dataset     | Role                                          | Source                                          |
+| ----------- | --------------------------------------------- | ----------------------------------------------- |
+| ASL Citizen | pretraining (large, unrelated)                | Microsoft Research, ASL Citizen dataset page    |
+| SWL-LSE     | pretraining (small, possibly related)         | Zenodo record 13691887                          |
+| LSC-54      | target (54 signs, 2,779 clips after cleaning) | Science Data Bank, doi:10.57760/sciencedb.25639 |
+| LSC50       | target (50 signs, 5 volunteers)               | figshare 27383016                               |
 
 Unzip them under `data/raw/`, in the layouts described in `python scripts/make_index.py --help`.
 
@@ -115,12 +119,12 @@ meaningless; it only checks the pipeline end to end.
 
 ### Outputs
 
-| Step | Files in `runs/` | What they show |
-|---|---|---|
-| baselines | `03_baselines_*.csv`, `03_split_gap_lsc54.csv/.png` | random splits inflate accuracy |
-| pretrain | `04_scratch_summary.csv`, `04_pretrain/*.pt`, `04_pretrain_summary.csv` | input ablation; the three encoders |
-| finetune | `05_finetune_*.csv`, `05_main_figure.png`, `05_paired_comparisons.csv`, `05_demo_model.pt` | the main result |
-| analysis | `06_analysis/*` | whether the encoder separates unseen signs |
+| Step      | Files in `runs/`                                                                           | What they show                             |
+| --------- | ------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| baselines | `03_baselines_*.csv`, `03_split_gap_lsc54.csv/.png`                                        | random splits inflate accuracy             |
+| pretrain  | `04_scratch_summary.csv`, `04_pretrain/*.pt`, `04_pretrain_summary.csv`                    | input ablation; the three encoders         |
+| finetune  | `05_finetune_*.csv`, `05_main_figure.png`, `05_paired_comparisons.csv`, `05_demo_model.pt` | the main result                            |
+| analysis  | `06_analysis/*`                                                                            | whether the encoder separates unseen signs |
 
 ## Demo
 

@@ -1,6 +1,7 @@
 data/
 runs/
 mpenv/
+demoenv/
 __pycache__/
 *.pyc
 demo/taught_signs.npz
@@ -15,3 +16,4 @@ report/*.fdb_latexmk
 report/*.fls
 report/*.pdf
 report/icml2027*
+.DS_Store
